@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Luan Azevedo — Portfólio</title>
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+
+    <meta name="description" content="Portfólio Full-Stack: projetos, habilidades e contato. Foco em acessibilidade, performance e microinterações." />
+    <meta name="theme-color" content="#0B0D11" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Portfólio — Luan Azevedo" />
+    <meta property="og:description" content="Interfaces rápidas em preto + azul. Veja meus projetos e fale comigo." />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <!-- Informa ao CSS que o JS está ativo (para o reveal) -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-to-content" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- Header -->
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a class="brand" href="#hero" aria-label="Ir para o início">
+      <span class="brand-accent">Luan De Azevedo</span> / Full-stack
+    </a>
+
+    <nav class="nav" role="navigation" aria-label="Navegação principal">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <ul id="menu" class="menu">
+        <li><a href="#projetos">Projetos</a></li>
+
+        <!-- GitHub no menu (desktop) -->
+        <li class="github-menu-item">
+          <a
+            href="https://github.com/L-Brayann"
+            target="_blank" rel="noopener noreferrer"
+            class="github-link" aria-label="GitHub"
+          >
+            <i class="fab fa-github"></i>
+            <span class="github-text">GitHub</span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn btn-primary" href="#contato">Fale comigo</a>
+    </nav>
+
+    <!-- Ícone GitHub flutuante (só mobile) -->
+    <a
+      href="https://github.com/SEU_USUARIO_GITHUB"
+      target="_blank" rel="noopener noreferrer"
+      class="github-mobile" aria-label="GitHub"
+    >
+      <i class="fab fa-github"></i>
+    </a>
+  </div>
+</header>
+
+    <!-- HERO -->
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">
+            <span id="typing-text"></span><span class="cursor" aria-hidden="true"></span>
+          </h1>
+
+          <p class="hero-sub">
+            Sou <strong>Desenvolvedor Full Stack</strong>, formado em ADS — focado em soluções completas,
+            <strong>usabilidade</strong> e <strong>performance</strong>, transformando ideias em
+            <em><strong>experiências digitais</strong> com impacto real.</em>
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a class="btn btn-outline" href="#contato">Contato</a>
+          </div>
+        </div>
+
+        <figure class="hero-photo" aria-label="Fotos de Luan Azevedo">
+          <div class="pfp">
+            <div class="pfp-rotor">
+              <!-- Frente -->
+              <img
+                class="pfp-img pfp-front"
+                src="assets/Luan dev.png"
+                srcset="assets/Luan dev.png 400w"
+                sizes="(max-width: 899px) 220px, 360px"
+                alt="Foto frontal de Luan Azevedo"
+                width="400" height="400" loading="eager" decoding="async"
+              />
+              <!-- Verso -->
+              <img
+                class="pfp-img pfp-back"
+                src="assets/perfil.jpeg"
+                srcset="assets/perfil.jpeg 400w"
+                sizes="(max-width: 899px) 220px, 360px"
+                alt="Outra foto de Luan Azevedo"
+                width="400" height="400" loading="lazy" decoding="async"
+              />
+            </div>
+          </div>
+
+          <div class="hero-shadow" aria-hidden="true"></div>
+        </figure>
+      </div>
+
+      <div class="hero-glow" aria-hidden="true"></div>
+    </section>
+
+    <main id="conteudo">
+      <!-- PROJETOS -->
+      <section id="projetos" class="section" aria-labelledby="projetos-title">
+        <div class="container">
+          <h2 id="projetos-title" class="section-title">Projetos em destaque</h2>
+
+          <div class="grid">
+            <!-- Card 1 -->
+            <article class="card reveal" tabindex="0">
+              <img
+                src="assets/proj-1.jpg"
+                alt="Dashboard de métricas com gráficos"
+                class="card-media"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3 class="card-title">Em breve adicionado</h3>
+                <p class="card-desc">
+                  LCP &lt; 2s, gráficos interativos e build estático. Foco em Core Web Vitals.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JS</li>
+                </ul>
+                <div class="card-actions">
+                  <a class="link" href="#" target="_blank" rel="noopener">Demo</a>
+                  <a class="link" href="#" target="_blank" rel="noopener">Código</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card reveal" tabindex="0">
+              <img
+                src="assets/proj-2.jpg"
+                alt="Componentes e-commerce responsivos"
+                class="card-media"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3 class="card-title">Em breve adicionado</h3>
+                <p class="card-desc">
+                  Design system acessível e responsivo. Estados de foco/hover e navegação por teclado.
+                </p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>A11y</li>
+                </ul>
+                <div class="card-actions">
+                  <a class="link" href="#" target="_blank" rel="noopener">Demo</a>
+                  <a class="link" href="#" target="_blank" rel="noopener">Código</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card reveal" tabindex="0">
+              <img
+                src="assets/proj-3.jpg"
+                alt="Landing page animada"
+                class="card-media"
+                loading="lazy"
+              />
+              <div class="card-body">
+                <h3 class="card-title">Em breve adicionado</h3>
+                <p class="card-desc">
+                  Microinterações suaves, blur-up em imagens e scroll reveal.
+                </p>
+                <ul class="tags">
+                  <li>CSS Animations</li>
+                  <li>JS</li>
+                </ul>
+                <div class="card-actions">
+                  <a class="link" href="#" target="_blank" rel="noopener">Demo</a>
+                  <a class="link" href="#" target="_blank" rel="noopener">Código</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+        <!-- CONTATO -->
+      <section id="contato" class="section" aria-labelledby="contato-title">
+        <div class="container">
+          <h2 id="contato-title" class="section-title">Contato</h2>
+
+          <div class="contact">
+            <!-- E-mail -->
+<a class="btn btn-outline" href="mailto:contatoluan2658@gmail.com">
+  <i class="fas fa-envelope"></i>
+  <span>E-mail</span>
+</a>
+
+            <!-- LinkedIn -->
+            <a
+              class="btn btn-outline"
+              href="https://www.linkedin.com/in/luan-azevedo-043a88266/"
+              target="_blank" rel="noopener noreferrer"
+            >
+              <i class="fab fa-linkedin"></i>
+              LinkedIn
+            </a>
+
+            <!-- Instagram -->
+            <a
+              class="btn btn-outline"
+              href="https://www.instagram.com/brayann.lb/"
+              target="_blank" rel="noopener noreferrer"
+            >
+              <i class="fab fa-instagram"></i>
+              Instagram
+            </a>
+
+            <!-- Botão copiar -->
+            <button class="btn btn-primary" id="copy-email-btn">
+              <i class="fas fa-copy"></i>
+              Copiar e-mail
+            </button>
+            <span id="email-copy" class="sr-only">contatoluan2658@gmail.com</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <small>© <span id="year"></span> Luan Azevedo</small>
+        <small class="muted">Feito com HTML • CSS • JS</small>
+      </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
