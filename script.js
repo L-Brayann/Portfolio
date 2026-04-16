@@ -65,6 +65,100 @@ if (!prefersReducedMotion && "IntersectionObserver" in window) {
   document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
 }
 
+// ========= Carousel de projetos =========
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector("[data-carousel-track]");
+  const prevBtn = carousel.querySelector("[data-carousel-prev]");
+  const nextBtn = carousel.querySelector("[data-carousel-next]");
+
+  if (!track || !prevBtn || !nextBtn) return;
+
+  const originalCards = Array.from(track.querySelectorAll(".card"));
+  const originalCount = originalCards.length;
+  const cloneSetsPerSide = 12;
+
+  const makeClone = (card) => {
+    const clone = card.cloneNode(true);
+    clone.dataset.carouselClone = "true";
+    clone.setAttribute("aria-hidden", "true");
+    clone.tabIndex = -1;
+    clone.classList.add("is-visible");
+    return clone;
+  };
+
+  for (let i = 0; i < cloneSetsPerSide; i++) {
+    originalCards.forEach((card) => {
+      track.appendChild(makeClone(card));
+    });
+  }
+
+  const beforeClones = document.createDocumentFragment();
+  for (let i = 0; i < cloneSetsPerSide; i++) {
+    originalCards.forEach((card) => {
+      beforeClones.appendChild(makeClone(card));
+    });
+  }
+  track.insertBefore(beforeClones, originalCards[0]);
+
+  const getCards = () => Array.from(track.querySelectorAll(".card"));
+
+  const getStep = () => {
+    const card = getCards()[0];
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+    return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+  };
+
+  const getBaseLeft = () => originalCards[0].offsetLeft;
+
+  const getCenteredLeft = (left) => {
+    if (!window.matchMedia("(max-width: 860px)").matches) return left;
+
+    const cardWidth = originalCards[0].getBoundingClientRect().width;
+    return left - (track.clientWidth - cardWidth) / 2;
+  };
+
+  const moveToOriginals = () => {
+    const step = getStep();
+    if (step <= 0) return;
+    track.scrollLeft = getCenteredLeft(getBaseLeft());
+  };
+
+  const normalizeNearEdge = () => {
+    const step = getStep();
+    if (step <= 0) return;
+
+    const baseLeft = getBaseLeft();
+    const setWidth = originalCount * step;
+    const distanceFromBase = track.scrollLeft - getCenteredLeft(baseLeft);
+    const edgeLimit = setWidth * (cloneSetsPerSide - 2);
+
+    if (Math.abs(distanceFromBase) < edgeLimit) return;
+
+    const visualOffset = track.scrollLeft - getCenteredLeft(baseLeft);
+    const normalizedOffset = ((visualOffset % setWidth) + setWidth) % setWidth;
+    const targetLeft = getCenteredLeft(baseLeft + normalizedOffset);
+
+    if (Math.abs(track.scrollLeft - targetLeft) > 1) {
+      track.scrollLeft = targetLeft;
+    }
+  };
+
+  const scrollToProject = (direction) => {
+    const step = getStep();
+    if (step <= 0) return;
+    normalizeNearEdge();
+    track.scrollBy({ left: step * direction, behavior: "smooth" });
+  };
+
+  window.requestAnimationFrame(moveToOriginals);
+  window.addEventListener("resize", () => {
+    window.requestAnimationFrame(moveToOriginals);
+  });
+  prevBtn.addEventListener("click", () => scrollToProject(-1));
+  nextBtn.addEventListener("click", () => scrollToProject(1));
+});
+
 // ========= Ano automático =========
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
